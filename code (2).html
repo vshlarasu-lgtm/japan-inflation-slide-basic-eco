@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Determinants of Japan's CPI Inflation (2020–2025) | BEEQK2030 Group 5</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.16), transparent 38%),
+                  radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.16), transparent 38%),
+                  radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1), rgba(2, 6, 23, 1));
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-subcard {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
+      pointer-events: none;
+    }
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @keyframes pulse-warn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .timer-warn { animation: pulse-warn 1s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <header class="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2 z-20">
+    <div class="max-w-6xl mx-auto glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-100">
+          BEEQK2030 Basic Econometrics
+        </span>
+      </div>
+
+      <div class="hidden sm:flex items-center px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide">
+        UUM · SEFB · GROUP 5
+      </div>
+
+      <div class="flex items-center gap-2 bg-slate-900/75 border border-white/10 rounded-full px-3 py-1.5">
+        <span id="timer-display" class="font-mono text-sm font-bold text-sky-400 min-w-[46px] text-center">06:00</span>
+        <button id="timer-toggle" type="button" class="text-xs font-medium px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 transition cursor-pointer">Start</button>
+        <button id="timer-reset" type="button" title="Reset timer" class="text-xs font-medium px-2 py-1 rounded-full bg-slate-700/60 hover:bg-slate-600/80 text-slate-200 transition cursor-pointer">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center">
+    <div id="presentation-stage" class="w-full max-w-5xl glass-card rounded-3xl p-6 sm:p-10 min-h-[500px] sm:min-h-[560px] flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500"></div>
+
+      <!-- Slide 1: Title, Group Members & Topic -->
+      <section class="slide active flex-col justify-center flex-1 text-center py-4" data-slide="1">
+        <div class="inline-flex items-center justify-center mx-auto mb-4 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold tracking-widest uppercase">
+          UUM · SEFB · Session A261
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
+          Determinants of Inflation in Japan
+          <span class="block bg-gradient-to-r from-sky-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
+            Monthly Time Series Analysis (2020–2025)
+          </span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base mb-6">
+          Prepared for: <span class="text-white font-semibold">Prof. Madya Mukhriz Izraf Azman Aziz</span> · Sample: <span class="text-white font-semibold">n = 72</span>
+        </p>
+        <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-w-3xl mx-auto text-left text-xs sm:text-sm">
+          <div class="glass-subcard rounded-xl px-3.5 py-2.5">Nurul Hidayah Binti Jafri <span class="text-slate-400">(311855)</span></div>
+          <div class="glass-subcard rounded-xl px-3.5 py-2.5">Vishal Arasu <span class="text-slate-400">(312715)</span></div>
+          <div class="glass-subcard rounded-xl px-3.5 py-2.5">Muhammad Azrul Haziq <span class="text-slate-400">(313378)</span></div>
+          <div class="glass-subcard rounded-xl px-3.5 py-2.5">Koh Pei Xian <span class="text-slate-400">(310936)</span></div>
+          <div class="glass-subcard rounded-xl px-3.5 py-2.5 sm:col-span-2 lg:col-span-2">Nurul Ain Binti Rajino Rajimin @ Rajimun <span class="text-slate-400">(310912)</span></div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Objective & Variables (Neutral Badges) -->
+      <section class="slide flex-col flex-1" data-slide="2">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 2 · Research Objective &amp; Variables</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Objective &amp; Variables (Jan 2020 – Dec 2025)</h2>
+        </div>
+        <div class="space-y-2.5 my-auto">
+          <div class="reveal-item glass-subcard rounded-2xl p-3.5 border-l-4 border-l-sky-400">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white">Y: CPI_INFLATION (%)</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">Dependent</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Monthly CPI inflation rate (e-Stat). Mean 1.9056%, range −1.20% to 4.30%.</p>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white">X₁: USDJPY (JPY/USD)</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/25 text-slate-200 border border-slate-400/30">Independent</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Nominal exchange rate (e-Stat). Mean 131.8739.</p>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white">X₂: BRENT_USD (USD/bbl)</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/25 text-slate-200 border border-slate-400/30">Independent</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">International Brent crude price (FRED: POILBREUSDM). Mean 73.9533.</p>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white">X₃: UNEMP_RATE (%)</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/25 text-slate-200 border border-slate-400/30">Independent</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Monthly unemployment rate (e-Stat). Mean 2.6403%.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Original Regression Model -->
+      <section class="slide flex-col flex-1" data-slide="3">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 3 · Model Specification</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Linear Level Baseline Specification</h2>
+        </div>
+        <div class="my-auto space-y-5">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 text-center border border-indigo-400/25">
+            <p class="text-xs uppercase tracking-widest text-indigo-300 mb-3 font-semibold">Stochastic PRF (Original Level Form)</p>
+            <div class="text-base sm:text-xl font-mono font-bold text-white">
+              CPI_INFLATION<sub>t</sub> = β₀ + β₁USDJPY<sub>t</sub> + β₂BRENT_USD<sub>t</sub> + β₃UNEMP_RATE<sub>t</sub> + u<sub>t</sub>
+            </div>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-5 text-sm text-slate-300">
+            Estimated in Python by OLS with <span class="text-white font-semibold">n = 72</span> and <span class="text-white font-semibold">df = 68</span>; critical |t| at α = 0.05 is <span class="font-mono text-sky-300">±1.995</span>, and F(3, 68) critical value is <span class="font-mono text-sky-300">2.740</span>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Original OLS Regression Table -->
+      <section class="slide flex-col flex-1" data-slide="4">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 4 · Baseline OLS Output</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-5">Static Level OLS Results (n = 72)</h2>
+        </div>
+        <div class="reveal-item glass-subcard rounded-2xl overflow-x-auto my-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-900/70 text-slate-300 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3">Variable</th>
+                <th class="px-4 py-3">Est. β̂</th>
+                <th class="px-4 py-3">Std. Error</th>
+                <th class="px-4 py-3">t-stat</th>
+                <th class="px-4 py-3">p-value</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 font-mono">
+              <tr><td class="px-4 py-3 font-sans text-slate-200">Constant</td><td class="px-4 py-3">1.3036</td><td class="px-4 py-3">2.2975</td><td class="px-4 py-3">0.5674</td><td class="px-4 py-3">0.572</td></tr>
+              <tr><td class="px-4 py-3 font-sans font-semibold text-white">USDJPY</td><td class="px-4 py-3 text-emerald-300">0.0531***</td><td class="px-4 py-3">0.0061</td><td class="px-4 py-3">8.7506</td><td class="px-4 py-3">0.000</td></tr>
+              <tr><td class="px-4 py-3 font-sans font-semibold text-white">BRENT_USD</td><td class="px-4 py-3 text-amber-300">0.0087*</td><td class="px-4 py-3">0.0049</td><td class="px-4 py-3">1.7796</td><td class="px-4 py-3">0.0796</td></tr>
+              <tr><td class="px-4 py-3 font-sans font-semibold text-white">UNEMP_RATE</td><td class="px-4 py-3 text-rose-300">-2.6703***</td><td class="px-4 py-3">0.6359</td><td class="px-4 py-3">-4.199</td><td class="px-4 py-3">0.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Slide 5: Interpretation — USDJPY & BRENT_USD -->
+      <section class="slide flex-col flex-1" data-slide="5">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 5 · Coefficient Meaning</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">USDJPY &amp; BRENT_USD Interpretation</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-auto">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 border-t-4 border-t-emerald-400">
+            <h3 class="text-lg font-bold text-white mb-2">USDJPY (+0.0531***)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">¥1 depreciation raises CPI inflation by ~0.0531 pp (¥10 ≈ +0.53 pp), reflecting import cost pass-through.</p>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-6 border-t-4 border-t-amber-400">
+            <h3 class="text-lg font-bold text-white mb-2">BRENT_USD (+0.0087*)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">US$1/bbl rise raises CPI inflation by ~0.0087 pp (US$10 ≈ +0.087 pp); positive direction, weak at 5%.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Interpretation — UNEMP_RATE -->
+      <section class="slide flex-col flex-1" data-slide="6">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 6 · Coefficient Meaning</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">UNEMP_RATE (−2.6703***)</h2>
+        </div>
+        <div class="space-y-4 my-auto">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 border-l-4 border-l-rose-400">
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">A 1 pp rise in unemployment is associated with a 2.6703 pp drop in CPI inflation (0.1 pp ≈ −0.27 pp), matching Phillips Curve slack.</p>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-5 text-sm text-slate-300">
+            Observational association only—not proof of causation.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Individual t-Tests -->
+      <section class="slide flex-col flex-1" data-slide="7">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 7 · Hypothesis Testing (α = 0.05)</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Individual t-Test Decisions</h2>
+        </div>
+        <div class="space-y-3 my-auto text-sm">
+          <div class="reveal-item glass-subcard rounded-2xl p-4 flex justify-between items-center"><span>USDJPY (t = 8.751, p &lt; 0.001)</span><span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Reject H₀ (1%)</span></div>
+          <div class="reveal-item glass-subcard rounded-2xl p-4 flex justify-between items-center"><span>BRENT_USD (t = 1.780, p = 0.0796)</span><span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">Fail to Reject H₀ at 5%</span></div>
+          <div class="reveal-item glass-subcard rounded-2xl p-4 flex justify-between items-center"><span>UNEMP_RATE (t = −4.199, p &lt; 0.001)</span><span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Reject H₀ (1%)</span></div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Overall F-Test & R² -->
+      <section class="slide flex-col flex-1" data-slide="8">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 8 · Model Fit</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Overall F-Test &amp; R²</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto text-center">
+          <div class="reveal-item glass-subcard rounded-2xl p-6"><div class="text-xs text-slate-400 uppercase">R²</div><div class="text-4xl font-extrabold font-mono text-sky-300 my-2">0.8311</div><p class="text-xs text-slate-300">83.11% variance explained (r = 0.9116).</p></div>
+          <div class="reveal-item glass-subcard rounded-2xl p-6"><div class="text-xs text-slate-400 uppercase">Adjusted R²</div><div class="text-4xl font-extrabold font-mono text-indigo-300 my-2">0.8236</div><p class="text-xs text-slate-300">82.36% adjusted for df.</p></div>
+          <div class="reveal-item glass-subcard rounded-2xl p-6"><div class="text-xs text-slate-400 uppercase">F(3, 68)</div><div class="text-4xl font-extrabold font-mono text-purple-300 my-2">111.50</div><p class="text-xs text-slate-300">p &lt; 0.001; jointly significant.</p></div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Multicollinearity -->
+      <section class
